@@ -1,0 +1,11 @@
+$ PY=$HOME/.nw-dicom-venv/bin/python; P=$PWD; T=$(mktemp -d) && mkdir -p $T/clean && $PY tools/make_phantom.py $T/orig 16 64 && (cd $T && $HOME/.nw-dicom-venv/bin/deid --overwrite --outfolder $T/clean identifiers --action all --deid $P/tools/deid.dicom --input $T/orig >/dev/null 2>&1) && $PY tools/audit_deid.py $T/orig $T/clean && grep -q 'denied by your permission settings' docs/secret-mission-claude-code.md && grep -q 'ALLOWED' docs/secret-mission-claude-code.md && grep -q 'Private-DICOM' .claude/settings.json && node -e "const p=require('./package.json');if(p.dependencies['@cornerstonejs/core']!=='5.15.2'||p.devDependencies.vite!=='8.3.5')process.exit(1)" && echo DICOM OK
+
+wrote 16 synthetic CT slices (64x64) to /tmp/tmp.WLO8qtihEU/orig
+original images read:                    16  (skipped 0)
+scrubbed images read:                    16  (skipped 0)
+scrubbed images still holding an original value: 0
+scrubbed images marked PatientIdentityRemoved=YES: 16
+Counts only. A pass here is necessary, not sufficient, for a safe copy.
+DICOM OK
+
+[exit code 0]

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private DICOM Explorer</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Private DICOM Explorer</h1>
+      <label class="folder-button">
+        Load DICOM folder
+        <input id="folder-input" type="file" webkitdirectory directory multiple />
+      </label>
+      <div class="toolbar" role="toolbar" aria-label="Inspection controls">
+        <button id="window-button" type="button" disabled>Window / Level</button>
+        <button id="ruler-button" type="button" disabled>Ruler (mm)</button>
+        <label>3D preset
+          <select id="preset-select" disabled></select>
+        </label>
+      </div>
+    </header>
+    <p id="status" class="status" role="status">Starting viewer…</p>
+    <main class="layout">
+      <section class="grid">
+        <div class="panel"><span class="label">Axial</span><div id="axial" class="viewport"></div></div>
+        <div class="panel"><span class="label">Sagittal</span><div id="sagittal" class="viewport"></div></div>
+        <div class="panel"><span class="label">Coronal</span><div id="coronal" class="viewport"></div></div>
+        <div class="panel"><span class="label">3D (experimental)</span><div id="volume-3d" class="viewport"></div></div>
+      </section>
+      <aside class="stats" aria-label="Non-identifying scan statistics">
+        <h2>Scan geometry</h2>
+        <dl>
+          <dt>Modality</dt><dd id="stat-modality">—</dd>
+          <dt>Slices</dt><dd id="stat-slices">—</dd>
+          <dt>Matrix</dt><dd id="stat-matrix">—</dd>
+          <dt>Pixel spacing</dt><dd id="stat-spacing">—</dd>
+          <dt>Slice thickness</dt><dd id="stat-thickness">—</dd>
+        </dl>
+        <p class="privacy">Files stay in this browser. Nothing is uploaded. Educational software, not for diagnosis.</p>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.dcm
+private-scans/
+deidentified-scans/
+.claude/settings.local.json

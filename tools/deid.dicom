@@ -1,0 +1,24 @@
+FORMAT dicom
+
+%header
+
+# Viewer-friendly best-effort scrub (local addition). deid's default recipe on this phantom removed
+# SOPClassUID / SeriesInstanceUID / FrameOfReferenceUID (so the copy can't load as a volume and the
+# audit reads 0 scrubbed images) while leaving InstitutionName in place. This recipe removes
+# the ten watched identifier fields plus dates/descriptions, keeps geometry and UIDs, and flags
+# the copy. UIDs are kept as-is, which is a known residual-linkage limit (see docs/deid-findings.md).
+REMOVE PatientName
+REMOVE PatientID
+REMOVE PatientBirthDate
+REMOVE PatientAddress
+REMOVE PatientTelephoneNumbers
+REMOVE OtherPatientIDs
+REMOVE InstitutionName
+REMOVE InstitutionAddress
+REMOVE ReferringPhysicianName
+REMOVE AccessionNumber
+REMOVE StudyDate
+REMOVE SeriesDate
+REMOVE SeriesDescription
+ADD PatientIdentityRemoved YES
+ADD DeidentificationMethod deid 0.4.13 best-effort header scrub (educational)
